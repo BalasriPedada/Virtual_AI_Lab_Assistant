@@ -1,0 +1,8 @@
+.status-panel {
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+.status-panel span {
+  font-weight: bold;
+}

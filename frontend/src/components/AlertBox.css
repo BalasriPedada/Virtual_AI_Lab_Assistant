@@ -1,0 +1,21 @@
+.alert-box {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.alert-box.correct {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.alert-box.warning {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.alert-box.checking {
+  background-color: #e2e3e5;
+  color: #383d41;
+}
