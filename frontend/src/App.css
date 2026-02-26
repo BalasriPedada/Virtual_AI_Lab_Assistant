@@ -1,6 +1,5 @@
-.app-container {
-  width: 650px;
-  margin: auto;
-  padding: 20px;
-  text-align: center;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
 }

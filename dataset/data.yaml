@@ -1,0 +1,16 @@
+path: D:/4-2Project/Project/dataset
+
+train: train/images
+val: valid/images
+
+
+nc: 7
+
+names:
+  0: ic
+  1: input_section
+  2: led
+  3: output_section
+  4: pin_gnd
+  5: pin_vcc
+  6: wire

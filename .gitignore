@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual env
+yoloenv/
+venv/
+
+# Training outputs
+runs/
+frame_v2/
+
+# Node
+node_modules/
+dist/
+
+# OS
+.vscode/
+.idea
+.DS_Store

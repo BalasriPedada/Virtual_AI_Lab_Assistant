@@ -1,12 +1,14 @@
-from fastapi import FastAPI
+import os
+import shutil
+import threading
+import subprocess
+
+from fastapi import FastAPI, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
-import random
-import base64
 
-app = FastAPI(title="Smart Lab Assistant API")
+app = FastAPI()
 
-# Allow frontend to talk to backend
+# ---------------- CORS ----------------
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -14,46 +16,42 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Health check endpoint
-@app.get("/")
-def root():
-    return {"message": "Smart Lab Assistant Backend is running"}
+# ---------------- PATHS ----------------
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_DIR = os.path.abspath(os.path.join(BASE_DIR, ".."))
+VIDEO_DIR = os.path.join(PROJECT_DIR, "video")
 
-# Request body structure
-class FrameData(BaseModel):
-    image: str  # base64 image from frontend
+UPLOAD_PATH = os.path.join(VIDEO_DIR, "uploaded.mp4")
+STEP_FILE = os.path.join(VIDEO_DIR, "current_step.txt")
 
-# Correct prediction endpoint
-@app.post("/predict")
-def predict_experiment(data: FrameData):
-    """
-    Receives an image frame from frontend and returns
-    a simulated (random) response.
-    """
+os.makedirs(VIDEO_DIR, exist_ok=True)
 
-    # Decode image (for future ML use)
-    image_base64 = data.image.split(",")[1]
-    image_bytes = base64.b64decode(image_base64)
+# ---------------- RUN POPUP ----------------
+def run_guidance():
+    subprocess.run([
+        r"D:\4-2Project\Project\yoloenv\Scripts\python.exe",
+        os.path.join(BASE_DIR, "video_guidance.py")
+    ])
 
-    # Dummy / random responses
-    responses = [
-        {
-            "status": "correct",
-            "message": "Experiment looks correct"
-        },
-        {
-            "status": "warning",
-            "message": "Possible wrong wiring detected"
-        },
-        {
-            "status": "checking",
-            "message": "Analyzing experiment..."
-        }
-    ]
+# ---------------- UPLOAD ----------------
+@app.post("/upload-video")
+async def upload_video(file: UploadFile = File(...)):
 
-    # Randomly pick one response
-    result = random.choice(responses)
+    with open(UPLOAD_PATH, "wb") as buffer:
+        shutil.copyfileobj(file.file, buffer)
 
-    print("Prediction sent:", result["status"])  # for verification
+    print("Video uploaded. Starting popup guidance...")
 
-    return result
+    threading.Thread(target=run_guidance).start()
+
+    return {"status": "running"}
+
+# ---------------- CURRENT STEP ----------------
+@app.get("/current-step")
+def get_current_step():
+
+    if os.path.exists(STEP_FILE):
+        with open(STEP_FILE, "r") as f:
+            return {"step": f.read()}
+
+    return {"step": ""}
