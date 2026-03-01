@@ -78,7 +78,7 @@ function Home() {
 
             <Link to="/upload" className="step">
               <div className="step-circle">3</div>
-              <span>Upload Video</span>
+              <span>Follow Steps</span>
             </Link>
 
             <div className="step">

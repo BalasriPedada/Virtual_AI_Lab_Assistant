@@ -1,3 +1,173 @@
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0f172a;
+  color: white;
+}
+
 .manual-container {
-  padding: 60px;
+  padding: 40px;
+  background: hsl(213, 100%, 2%);
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 40px;
+  color: #1e3a8a;
+}
+
+.main-title {
+  font-size: 42px;
+  font-weight: bold;
+  text-align: center;
+
+  background: linear-gradient(90deg, #2563eb, #9333ea);
+
+  /* IMPORTANT */
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+
+  animation: fadeInTitle 1s ease forwards;
+}
+
+@keyframes fadeInTitle {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.details h2,
+.details h3 {
+  position: relative;
+  animation: slideText 0.6s ease forwards;
+}
+
+@keyframes slideText {
+  from {
+    opacity: 0;
+    transform: translateX(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.highlight-text {
+  font-weight: bold;
+  color: #2563eb;
+  position: relative;
+}
+
+.highlight-text::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 3px;
+  background: #2563eb;
+  bottom: -4px;
+  left: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.highlight-text:hover::after {
+  transform: scaleX(1);
+}
+.image-grid {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.image-card {
+  background: #1e293b;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.image-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+  text-align: center;
+}
+
+.image-card img {
+  border-radius: 12px;
+  transition: 0.3s;
+  text-align: center;
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+}
+
+.image-card.active {
+  border: 2px solid #2563eb;
+}
+
+
+.details {
+  margin-top: 40px;
+  background: rgb(13, 1, 1);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+section {
+  margin-bottom: 30px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  font-size: 22px;
+}
+
+table th {
+  background: #2563eb;
+  color: white;
+  font-size: 22px;
+}
+
+table th, table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+  font-size: 22px;
+}
+.image-card.active {
+  border: 3px solid #2563eb;
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+}
+section {
+  animation: fadeIn 0.6s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.details ul,
+.details ol {
+  padding-left: 20px;
+  line-height: 1.7;
 }

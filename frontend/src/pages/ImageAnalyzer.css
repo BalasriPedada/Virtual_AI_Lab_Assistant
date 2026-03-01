@@ -1,0 +1,77 @@
+/* ===============================
+   IMAGE ANALYZER PAGE STYLING
+================================= */
+
+.image-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: white;
+  padding: 40px;
+  font-family: Arial, sans-serif;
+}
+
+/* ---------- Title ---------- */
+
+.image-container h1 {
+  font-size: 30px;
+  margin-bottom: 25px;
+  color: #22d3ee;
+  font-weight: bold;
+}
+
+/* ---------- File Upload ---------- */
+
+.image-container input[type="file"] {
+  padding: 10px;
+  background: #1e293b;
+  border: 2px dashed #334155;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  margin-bottom: 25px;
+}
+
+.image-container input[type="file"]:hover {
+  border-color: #22d3ee;
+}
+
+/* ---------- Canvas ---------- */
+
+canvas {
+  margin-top: 20px;
+  max-width: 100%;
+  border: 3px solid #334155;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Guidance Box ---------- */
+
+.guidance-box {
+  margin-top: 30px;
+  padding: 18px;
+  background: #1e293b;
+  border-left: 5px solid #22d3ee;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #38bdf8;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 768px) {
+  .image-container {
+    padding: 20px;
+  }
+
+  .image-container h1 {
+    font-size: 22px;
+  }
+
+  .guidance-box {
+    font-size: 15px;
+  }
+}

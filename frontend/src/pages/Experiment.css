@@ -1,3 +1,59 @@
-.experiment-container {
-  padding: 60px;
+.exp-container {
+  min-height: 100vh;
+  background: #0f172a;
+  color: white;
+  padding: 30px;
+  font-family: Arial, sans-serif;
+}
+
+.exp-title {
+  font-size: 28px;
+  color: #22d3ee;
+  margin-bottom: 20px;
+}
+
+.controls {
+  margin-bottom: 20px;
+}
+
+.start-btn,
+.stop-btn {
+  padding: 10px 20px;
+  margin-right: 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.start-btn {
+  background-color: #16a34a;
+  color: white;
+}
+
+.stop-btn {
+  background-color: #dc2626;
+  color: white;
+}
+
+.exp-layout {
+  display: flex;
+  gap: 30px;
+}
+
+.camera-section,
+.guidance-section {
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.guidance-box {
+  background: #0f172a;
+  padding: 15px;
+  border-radius: 6px;
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #38bdf8;
 }
