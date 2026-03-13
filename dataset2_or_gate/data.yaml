@@ -1,0 +1,13 @@
+train: dataset2(or_gate re-changed)/train/images
+val: dataset2(or_gate re-changed)/valid/images
+test: dataset2(or_gate re-changed)/test/images
+
+nc: 8
+names: ['gnd_pin', 'ic_pin', 'input_session', 'led', 'led_on', 'output_session', 'vcc_pin', 'wires']
+
+roboflow:
+  workspace: shamsherkhans-workspace
+  project: logical_or_gates2
+  version: 2
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/shamsherkhans-workspace/logical_or_gates2/dataset/2
