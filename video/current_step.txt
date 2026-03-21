@@ -1,1 +1,0 @@
-Step 2: Connect VCC to pin 14 and GND to pin 7.

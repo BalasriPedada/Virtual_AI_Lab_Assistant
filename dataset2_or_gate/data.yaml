@@ -1,0 +1,16 @@
+path: dataset2_or_gate
+
+train: train/images
+val: valid/images
+
+nc: 8
+
+names:
+  0: gnd_pin
+  1: ic_pin
+  2: input_session
+  3: led
+  4: led_on
+  5: output_session
+  6: vcc_pin
+  7: wires
